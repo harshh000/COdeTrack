@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'codetrack_problems'
+export const STORAGE_KEY = 'codetrack_problems'
 
 // Read all saved problems from localStorage.
 // Returns an empty array if nothing is saved yet or if stored JSON is invalid.
