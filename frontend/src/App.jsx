@@ -3,6 +3,8 @@ import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 import Problems from './pages/Problems'
+import Activity from './pages/Activity'
+import Analytics from './pages/Analytics'
 import PlaceholderPage from './pages/PlaceholderPage'
 import { createProblemId, loadProblems, saveProblems } from './services/storage'
 import './styles/dashboard.css'
@@ -105,6 +107,16 @@ function App() {
               onAddProblem={handleAddProblem}
               onUpdateProblem={handleUpdateProblem}
               onDeleteProblem={handleDeleteProblem}
+            />
+          ) : activeTab === 'Activity' ? (
+            <Activity
+              problems={problems}
+              onAddFirstProblem={() => setActiveTab('Problems')}
+            />
+          ) : activeTab === 'Analytics' ? (
+            <Analytics
+              problems={problems}
+              onAddFirstProblem={() => setActiveTab('Problems')}
             />
           ) : (
             <PlaceholderPage

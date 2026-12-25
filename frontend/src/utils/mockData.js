@@ -208,3 +208,75 @@ export function formatDisplayDate(dateStr) {
     year: 'numeric',
   })
 }
+
+const SHORT_MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+]
+
+// Calculate the longest consecutive active-day streak across the 365-day heatmap.
+export function calculateLongestStreak(heatmapDays) {
+  let longest = 0
+  let running = 0
+
+  for (const day of heatmapDays) {
+    if (day.count > 0) {
+      running++
+      if (running > longest) {
+        longest = running
+      }
+    } else {
+      running = 0
+    }
+  }
+
+  return longest
+}
+
+// Group 365-day heatmap entries into ordered monthly summaries (oldest -> newest).
+export function buildMonthlyActivity(heatmapDays) {
+  const monthMap = new Map()
+
+  for (const day of heatmapDays) {
+    const key = day.date.slice(0, 7) // 'YYYY-MM'
+    if (!monthMap.has(key)) {
+      const year = key.slice(0, 4)
+      const monthIndex = Number(key.slice(5, 7)) - 1
+      monthMap.set(key, {
+        key,
+        shortLabel: SHORT_MONTHS[monthIndex],
+        label: `${SHORT_MONTHS[monthIndex]} ${year}`,
+        solved: 0,
+        activeDays: 0,
+      })
+    }
+
+    const entry = monthMap.get(key)
+    entry.solved += day.count
+    if (day.count > 0) {
+      entry.activeDays += 1
+    }
+  }
+
+  return Array.from(monthMap.values())
+}
+
+// Build sorted count + percentage distribution for any problem field (e.g. 'topic' or 'platform').
+export function buildDistribution(problems, field) {
+  const counts = {}
+
+  for (const problem of problems) {
+    const key = problem[field] || 'Other'
+    counts[key] = (counts[key] || 0) + 1
+  }
+
+  const total = problems.length
+
+  return Object.entries(counts)
+    .map(([name, count]) => ({
+      name,
+      count,
+      percent: total > 0 ? Math.round((count / total) * 100) : 0,
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
