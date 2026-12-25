@@ -1,5 +1,22 @@
 export const STORAGE_KEY = 'codetrack_problems'
 
+const BACKUP_KEY_PREFIX = 'codetrack_problems_backup_'
+
+// True when something is saved but it is not a valid problems list.
+export function isStoredDataCorrupt() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return false
+    try {
+      return !Array.isArray(JSON.parse(raw))
+    } catch {
+      return true
+    }
+  } catch {
+    return false
+  }
+}
+
 // Read all saved problems from localStorage.
 // Returns an empty array if nothing is saved yet or if stored JSON is invalid.
 export function loadProblems() {
@@ -18,6 +35,14 @@ export function loadProblems() {
 // Save the full problems array to localStorage as a JSON string.
 export function saveProblems(problems) {
   try {
+    // Never overwrite unreadable data without keeping a copy of it first.
+    // If the copy fails, setItem throws and the original stays untouched.
+    if (isStoredDataCorrupt()) {
+      localStorage.setItem(
+        `${BACKUP_KEY_PREFIX}${Date.now()}`,
+        localStorage.getItem(STORAGE_KEY),
+      )
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(problems))
   } catch (error) {
     console.error('Failed to save problems to localStorage:', error)

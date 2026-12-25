@@ -10,6 +10,7 @@ import {
   STORAGE_KEY,
   clearProblems,
   createProblemId,
+  isStoredDataCorrupt,
   loadProblems,
   saveProblems,
 } from './services/storage'
@@ -36,6 +37,9 @@ const PAGE_INFO = {
 function App() {
   const [activeTab, setActiveTab] = useState('Dashboard')
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  // Checked once on startup, before the first save runs.
+  const [hadCorruptData] = useState(() => isStoredDataCorrupt())
 
   // Single shared source of truth loaded once from localStorage.
   const [problems, setProblems] = useState(() => loadProblems())
@@ -105,6 +109,16 @@ function App() {
         />
 
         <main className="main-content">
+          {hadCorruptData && (
+            <div className="feedback-banner feedback-error" role="alert">
+              <span>
+                Your saved data could not be read. It has not been discarded:
+                look in browser localStorage for codetrack_problems or a key
+                starting with codetrack_problems_backup_.
+              </span>
+            </div>
+          )}
+
           {activeTab === 'Dashboard' ? (
             <Dashboard
               problems={problems}
