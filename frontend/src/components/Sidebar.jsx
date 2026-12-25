@@ -62,7 +62,7 @@ function Sidebar({ activeTab, onSelectTab, isOpen, onClose }) {
 
         <div className="sidebar-footer">
           <p className="footer-label">Data Source</p>
-          <p className="footer-value">Local Dummy Dataset</p>
+          <p className="footer-value">Browser localStorage</p>
         </div>
       </aside>
     </>

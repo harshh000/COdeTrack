@@ -3,13 +3,24 @@ import StatCard from '../components/StatCard'
 import DifficultyBreakdown from '../components/DifficultyBreakdown'
 import ActivityHeatmap from '../components/ActivityHeatmap'
 import RecentProblemsTable from '../components/RecentProblemsTable'
-import { PROBLEMS, buildHeatmapData, calculateStats } from '../utils/mockData'
+import { buildHeatmapData, calculateStats } from '../utils/mockData'
 
-function Dashboard() {
-  // Derive the 365-day heatmap, stats, and recent table from the SAME dataset.
-  const heatmapDays = useMemo(() => buildHeatmapData(PROBLEMS), [])
-  const stats = useMemo(() => calculateStats(PROBLEMS, heatmapDays), [heatmapDays])
-  const recentProblems = useMemo(() => PROBLEMS.slice(0, 10), [])
+function Dashboard({ problems, onAddFirstProblem }) {
+  // Derive the 365-day heatmap, stats, and latest 10 problems from live saved data.
+  const heatmapDays = useMemo(() => buildHeatmapData(problems), [problems])
+  const stats = useMemo(
+    () => calculateStats(problems, heatmapDays),
+    [problems, heatmapDays],
+  )
+  const recentProblems = useMemo(
+    () => [...problems].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10),
+    [problems],
+  )
+
+  const easyPercent =
+    stats.totalSolved > 0
+      ? Math.round((stats.easy / stats.totalSolved) * 100)
+      : 0
 
   return (
     <div className="dashboard-content">
@@ -18,19 +29,19 @@ function Dashboard() {
         <StatCard
           title="Total Solved"
           value={stats.totalSolved}
-          subtitle={`${stats.activeDays} active days this year`}
+          subtitle={`${stats.activeDays} active ${stats.activeDays === 1 ? 'day' : 'days'} this year`}
           accent="primary"
         />
         <StatCard
           title="Current Streak"
-          value={`${stats.currentStreak} days`}
+          value={`${stats.currentStreak} ${stats.currentStreak === 1 ? 'day' : 'days'}`}
           subtitle="Consecutive days with solved problems"
           accent="streak"
         />
         <StatCard
           title="Easy Solved"
           value={stats.easy}
-          subtitle={`${Math.round((stats.easy / stats.totalSolved) * 100)}% of total`}
+          subtitle={`${easyPercent}% of total`}
           accent="easy"
         />
         <StatCard
@@ -56,7 +67,10 @@ function Dashboard() {
           hard={stats.hard}
           total={stats.totalSolved}
         />
-        <RecentProblemsTable problems={recentProblems} />
+        <RecentProblemsTable
+          problems={recentProblems}
+          onAddFirstProblem={onAddFirstProblem}
+        />
       </div>
     </div>
   )

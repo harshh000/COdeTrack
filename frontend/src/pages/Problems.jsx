@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import ProblemForm from '../components/ProblemForm'
-import { createProblemId, loadProblems, saveProblems } from '../services/storage'
 import { formatDisplayDate } from '../utils/mockData'
 import { DIFFICULTY_OPTIONS, TOPIC_OPTIONS } from '../utils/problemOptions'
 
-function Problems() {
-  const [problems, setProblems] = useState(() => loadProblems())
+function Problems({
+  problems,
+  onAddProblem,
+  onUpdateProblem,
+  onDeleteProblem,
+}) {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingProblem, setEditingProblem] = useState(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState(null)
@@ -13,11 +16,6 @@ function Problems() {
   const [searchQuery, setSearchQuery] = useState('')
   const [difficultyFilter, setDifficultyFilter] = useState('All')
   const [topicFilter, setTopicFilter] = useState('All')
-
-  // Save to localStorage whenever the problems list changes.
-  useEffect(() => {
-    saveProblems(problems)
-  }, [problems])
 
   function handleOpenAddForm() {
     setEditingProblem(null)
@@ -38,26 +36,16 @@ function Problems() {
 
   function handleSaveProblem(formValues) {
     if (editingProblem) {
-      // Update existing problem in place
-      setProblems((prev) =>
-        prev.map((item) =>
-          item.id === editingProblem.id ? { ...item, ...formValues } : item,
-        ),
-      )
+      onUpdateProblem(editingProblem.id, formValues)
     } else {
-      // Add new problem to the top of the list
-      const newProblem = {
-        id: createProblemId(),
-        ...formValues,
-      }
-      setProblems((prev) => [newProblem, ...prev])
+      onAddProblem(formValues)
     }
 
     handleCloseForm()
   }
 
   function handleDeleteProblem(problemId) {
-    setProblems((prev) => prev.filter((item) => item.id !== problemId))
+    onDeleteProblem(problemId)
     setConfirmDeleteId(null)
 
     if (editingProblem?.id === problemId) {

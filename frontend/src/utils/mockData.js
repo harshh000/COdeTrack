@@ -142,17 +142,23 @@ function buildProblemsDataset() {
 // Single source of truth for all dashboard stats, heatmap, and recent table.
 export const PROBLEMS = buildProblemsDataset()
 
-// Build the exact 365-day activity array (oldest -> newest) from PROBLEMS.
+// Build the exact 365-day activity array (oldest -> newest) from any problems list.
 export function buildHeatmapData(problems) {
   const countsByDate = {}
 
   for (const problem of problems) {
-    countsByDate[problem.date] = (countsByDate[problem.date] || 0) + 1
+    if (problem.date) {
+      countsByDate[problem.date] = (countsByDate[problem.date] || 0) + 1
+    }
   }
+
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
 
   const days = []
   for (let daysAgo = 364; daysAgo >= 0; daysAgo--) {
-    const dateObj = getDateDaysAgo(daysAgo)
+    const dateObj = new Date(today)
+    dateObj.setDate(today.getDate() - daysAgo)
     const dateStr = formatDate(dateObj)
     days.push({
       date: dateStr,
