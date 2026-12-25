@@ -134,6 +134,19 @@ export function validateImportedProblems(data, validDifficulties) {
       }
     }
 
+    const [year, month, day] = date.split('-').map(Number)
+    const parsedDate = new Date(year, month - 1, day)
+    const isRealDate =
+      parsedDate.getFullYear() === year &&
+      parsedDate.getMonth() === month - 1 &&
+      parsedDate.getDate() === day
+    if (!isRealDate) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") has non-existent calendar date "${date}".`,
+      }
+    }
+
     if (url) {
       try {
         const parsed = new URL(url)
