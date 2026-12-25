@@ -60,7 +60,7 @@ The primary objective of this project is to:
 
 **Project:** DSA Progress Tracker  
 **Domain:** Full Stack Web Development  
-**Technology:** MERN Stack
+**Technology:** MERN Stack.
 
 ---
 
