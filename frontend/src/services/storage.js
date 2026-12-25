@@ -31,3 +31,146 @@ export function createProblemId() {
   }
   return `prob_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
 }
+
+// Remove saved problems key from localStorage.
+export function clearProblems() {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch (error) {
+    console.error('Failed to clear problems from localStorage:', error)
+  }
+}
+
+// Estimate byte size of the saved problems entry in localStorage.
+export function getStorageUsageBytes() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || ''
+    return new Blob([raw]).size
+  } catch {
+    return 0
+  }
+}
+
+// Escape a single CSV cell value (handles commas, quotes, and newlines).
+function escapeCsvCell(value) {
+  const str = String(value ?? '')
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`
+  }
+  return str
+}
+
+// Convert problems array to a CSV string with standard headers.
+export function problemsToCsv(problems) {
+  const headers = ['title', 'difficulty', 'topic', 'platform', 'url', 'date']
+  const rows = problems.map((problem) =>
+    headers.map((header) => escapeCsvCell(problem[header])).join(','),
+  )
+  return [headers.join(','), ...rows].join('\n')
+}
+
+// Validate and normalize imported JSON backup data into clean problem records.
+export function validateImportedProblems(data, validDifficulties) {
+  if (!Array.isArray(data)) {
+    return {
+      ok: false,
+      error: 'Invalid backup format: JSON root must be an array of problems.',
+    }
+  }
+
+  const normalized = []
+  const seenIds = new Set()
+
+  for (let i = 0; i < data.length; i++) {
+    const item = data[i]
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      return {
+        ok: false,
+        error: `Invalid entry at index ${i}: expected a problem object.`,
+      }
+    }
+
+    const title = typeof item.title === 'string' ? item.title.trim() : ''
+    const difficulty =
+      typeof item.difficulty === 'string' ? item.difficulty.trim() : ''
+    const topic = typeof item.topic === 'string' ? item.topic.trim() : ''
+    const platform =
+      typeof item.platform === 'string' ? item.platform.trim() : ''
+    const date = typeof item.date === 'string' ? item.date.trim() : ''
+    const url = typeof item.url === 'string' ? item.url.trim() : ''
+
+    if (!title) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} is missing a valid problem title.`,
+      }
+    }
+
+    if (!validDifficulties.includes(difficulty)) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") has invalid difficulty "${difficulty}". Expected Easy, Medium, or Hard.`,
+      }
+    }
+
+    if (!topic) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") is missing a topic.`,
+      }
+    }
+
+    if (!platform) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") is missing a platform.`,
+      }
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") has invalid date "${date}". Expected YYYY-MM-DD.`,
+      }
+    }
+
+    if (url) {
+      try {
+        const parsed = new URL(url)
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          return {
+            ok: false,
+            error: `Entry #${i + 1} ("${title}") has an invalid URL protocol.`,
+          }
+        }
+      } catch {
+        return {
+          ok: false,
+          error: `Entry #${i + 1} ("${title}") has an invalid URL.`,
+        }
+      }
+    }
+
+    // Preserve valid unique IDs or assign a fresh one to avoid duplicates.
+    let id =
+      typeof item.id === 'string' && item.id.trim()
+        ? item.id.trim()
+        : createProblemId()
+    if (seenIds.has(id)) {
+      id = createProblemId()
+    }
+    seenIds.add(id)
+
+    normalized.push({
+      id,
+      title,
+      difficulty,
+      topic,
+      platform,
+      date,
+      url,
+    })
+  }
+
+  return { ok: true, problems: normalized }
+}

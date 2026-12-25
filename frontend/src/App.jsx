@@ -5,8 +5,13 @@ import Dashboard from './pages/Dashboard'
 import Problems from './pages/Problems'
 import Activity from './pages/Activity'
 import Analytics from './pages/Analytics'
-import PlaceholderPage from './pages/PlaceholderPage'
-import { createProblemId, loadProblems, saveProblems } from './services/storage'
+import Settings from './pages/Settings'
+import {
+  clearProblems,
+  createProblemId,
+  loadProblems,
+  saveProblems,
+} from './services/storage'
 import './styles/dashboard.css'
 
 const PAGE_INFO = {
@@ -18,18 +23,12 @@ const PAGE_INFO = {
   },
   Activity: {
     subtitle: 'Review your daily coding logs and streak history.',
-    description:
-      'The Activity page will display a chronological timeline of your daily practice sessions and streaks.',
   },
   Analytics: {
     subtitle: 'Analyze topic strengths and solving trends.',
-    description:
-      'The Analytics page will show topic-wise breakdowns across Arrays, Binary Search, Strings, Trees, Graphs, and Dynamic Programming.',
   },
   Settings: {
-    subtitle: 'Customize your COdeTrack workspace preferences.',
-    description:
-      'The Settings page will let you adjust daily goals, display preferences, and future account integrations.',
+    subtitle: 'Export, import, and manage your local COdeTrack data.',
   },
 }
 
@@ -77,6 +76,15 @@ function App() {
     setProblems((prev) => prev.filter((item) => item.id !== problemId))
   }
 
+  function handleReplaceProblems(importedProblems) {
+    setProblems(importedProblems)
+  }
+
+  function handleResetAllData() {
+    clearProblems()
+    setProblems([])
+  }
+
   const currentPage = PAGE_INFO[activeTab]
 
   return (
@@ -119,10 +127,10 @@ function App() {
               onAddFirstProblem={() => setActiveTab('Problems')}
             />
           ) : (
-            <PlaceholderPage
-              title={activeTab}
-              description={currentPage.description}
-              onBackToDashboard={() => setActiveTab('Dashboard')}
+            <Settings
+              problems={problems}
+              onReplaceProblems={handleReplaceProblems}
+              onResetAllData={handleResetAllData}
             />
           )}
         </main>
