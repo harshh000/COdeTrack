@@ -1,4 +1,4 @@
-# 🚀 DSA Progress Tracker
+# 🚀 COdeTrack
 
 A full-stack web application built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)** to help developers track, manage, and visualize their Data Structures and Algorithms (DSA) preparation.
 
