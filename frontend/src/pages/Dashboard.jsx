@@ -3,7 +3,11 @@ import StatCard from '../components/StatCard'
 import DifficultyBreakdown from '../components/DifficultyBreakdown'
 import ActivityHeatmap from '../components/ActivityHeatmap'
 import RecentProblemsTable from '../components/RecentProblemsTable'
-import { buildHeatmapData, calculateStats } from '../utils/stats'
+import {
+  buildHeatmapData,
+  calculateStats,
+  longestStreakAllTime,
+} from '../utils/stats'
 
 function Dashboard({ problems, onAddFirstProblem }) {
   // Derive the 365-day heatmap, stats, and latest 10 problems from live saved data.
@@ -35,7 +39,7 @@ function Dashboard({ problems, onAddFirstProblem }) {
         <StatCard
           title="Current Streak"
           value={`${stats.currentStreak} ${stats.currentStreak === 1 ? 'day' : 'days'}`}
-          subtitle="Consecutive days with solved problems"
+          subtitle={`Longest: ${longestStreakAllTime(problems)} days`}
           accent="streak"
         />
         <StatCard
