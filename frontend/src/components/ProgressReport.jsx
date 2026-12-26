@@ -13,6 +13,18 @@ function ProgressReport({ problems }) {
   const [period, setPeriod] = useState('week')
   const rows = buildReport(problems, period).slice(0, 12)
 
+  function handleDownload() {
+    const lines = rows.map((row) =>
+      [row.key, row.solved, row.activeDays, row.Easy, row.Medium, row.Hard].join(','),
+    )
+    const csv = ['period,solved,activeDays,easy,medium,hard', ...lines].join('\n')
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    link.download = `codetrack-${period}-report.csv`
+    link.click()
+    URL.revokeObjectURL(link.href)
+  }
+
   return (
     <section className="panel" aria-label="Progress report">
       <div className="panel-header">
@@ -20,6 +32,9 @@ function ProgressReport({ problems }) {
           <h2 className="panel-title">Progress Report</h2>
           <p className="panel-subtitle">Latest 12 periods with solved problems</p>
         </div>
+        <button type="button" className="ghost-btn" onClick={handleDownload}>
+          Download CSV
+        </button>
         <select
           className="form-input"
           value={period}
