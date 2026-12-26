@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { formatDisplayDate } from '../utils/stats'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -46,6 +46,14 @@ function ActivityHeatmap({ days, activeDays, problems = [] }) {
   const [selectedDate, setSelectedDate] = useState(null)
   const selected = problems.filter((problem) => problem.date === selectedDate)
 
+  const scrollRef = useRef(null)
+
+  // Narrow screens scroll sideways, so start at the newest week.
+  useEffect(() => {
+    const box = scrollRef.current
+    box.scrollLeft = box.scrollWidth
+  }, [])
+
   const weeks = groupIntoWeeks(days)
   const yearSolved = days.reduce((sum, day) => sum + day.count, 0)
 
@@ -86,7 +94,7 @@ function ActivityHeatmap({ days, activeDays, problems = [] }) {
         </div>
       </div>
 
-      <div className="heatmap-scroll">
+      <div className="heatmap-scroll" ref={scrollRef}>
         <div className="heatmap-grid-wrapper">
           <div className="heatmap-months">
             <span className="day-label-spacer" />
