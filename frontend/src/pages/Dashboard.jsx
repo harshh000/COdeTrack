@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import GoalProgress from '../components/GoalProgress'
 import StatCard from '../components/StatCard'
 import DifficultyBreakdown from '../components/DifficultyBreakdown'
 import ActivityHeatmap from '../components/ActivityHeatmap'
@@ -55,6 +56,8 @@ function Dashboard({ problems, onAddFirstProblem }) {
           accent="medium"
         />
       </section>
+
+      <GoalProgress problems={problems} />
 
       {/* Row 2: 365-Day Activity Heatmap */}
       <ActivityHeatmap
