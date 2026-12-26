@@ -25,6 +25,23 @@ A web app to track Data Structures and Algorithms (DSA) practice, built with Rea
 | Vitest, Oxlint | Tests and linting |
 | GitHub Actions | Checks on every push |
 
+## ⚙️ Run Locally
+
+Needs Node.js 22.12 or newer.
+
+```bash
+git clone https://github.com/harshh000/COdeTrack.git
+cd COdeTrack/frontend
+npm install
+npm run dev
+```
+
+Other commands: `npm test`, `npm run lint`, `npm run build`.
+
+## 💾 How Data Is Stored
+
+Problems are saved as JSON in `localStorage` under `codetrack_problems`, and goals under `codetrack_goals`. Data stays in one browser on one device, and clearing site data removes it, so export a backup from Settings.
+
 ## 🚀 Future Enhancements
 
 - Backend and database for sync across devices
