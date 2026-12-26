@@ -64,7 +64,7 @@ function App() {
 
   useEffect(() => {
     // Saving talks to the browser, so the result is only known inside the effect.
-    // oxlint-disable-next-line react/react-compiler
+    // oxlint-disable-next-line react/set-state-in-effect
     setSaveFailed(!saveProblems(problems))
   }, [problems])
 

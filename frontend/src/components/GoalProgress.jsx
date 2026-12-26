@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import { loadGoals } from '../services/storage'
 import { buildReport, formatDate } from '../utils/stats'
 
 function GoalProgress({ problems }) {
   const goals = loadGoals()
-  const now = new Date()
+  const [now] = useState(() => new Date())
   const today = formatDate(now)
   const monday = new Date(now)
   monday.setDate(now.getDate() - ((now.getDay() + 6) % 7))
