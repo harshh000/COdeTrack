@@ -50,6 +50,7 @@ function Sidebar({ activeTab, onSelectTab, isOpen, onClose }) {
                     type="button"
                     className={`nav-item ${isActive ? 'nav-item-active' : ''}`}
                     onClick={() => handleNavClick(item.id)}
+                    aria-current={isActive ? 'page' : undefined}
                   >
                     <span className="nav-dot" />
                     <span>{item.label}</span>
