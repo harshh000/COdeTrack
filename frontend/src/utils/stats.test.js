@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateLongestStreak, calculateStats } from './stats'
+import { buildReport, calculateLongestStreak, calculateStats } from './stats'
 
 const days = (...counts) => counts.map((count) => ({ count }))
 const streak = (...counts) => calculateStats([], days(...counts)).currentStreak
@@ -19,5 +19,14 @@ describe('streaks', () => {
 
   it('finds the longest run', () => {
     expect(calculateLongestStreak(days(1, 1, 0, 1, 1, 1))).toBe(3)
+  })
+})
+
+describe('reports', () => {
+  it('groups a Sunday with the Monday before it', () => {
+    const solved = ['2026-12-21', '2026-12-27'].map((date) => ({ date, difficulty: 'Easy' }))
+    expect(buildReport(solved, 'week')).toMatchObject([
+      { key: '2026-12-21', solved: 2, activeDays: 2 },
+    ])
   })
 })

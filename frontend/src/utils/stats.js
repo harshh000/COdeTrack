@@ -149,3 +149,29 @@ export function buildDistribution(problems, field) {
     }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 }
+
+// Totals per week (starting Monday) or per month, newest first.
+export function buildReport(problems, period) {
+  const groups = new Map()
+
+  for (const problem of problems) {
+    let key = problem.date.slice(0, 7)
+    if (period === 'week') {
+      const date = new Date(`${problem.date}T00:00:00`)
+      date.setDate(date.getDate() - ((date.getDay() + 6) % 7))
+      key = formatDate(date)
+    }
+
+    if (!groups.has(key)) {
+      groups.set(key, { key, solved: 0, days: new Set(), Easy: 0, Medium: 0, Hard: 0 })
+    }
+    const group = groups.get(key)
+    group.solved += 1
+    group.days.add(problem.date)
+    group[problem.difficulty] += 1
+  }
+
+  return [...groups.values()]
+    .map(({ days, ...group }) => ({ ...group, activeDays: days.size }))
+    .sort((a, b) => b.key.localeCompare(a.key))
+}

@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import ProgressReport from '../components/ProgressReport'
 import StatCard from '../components/StatCard'
 import DifficultyBreakdown from '../components/DifficultyBreakdown'
 import {
@@ -178,6 +179,8 @@ function Analytics({ problems, onAddFirstProblem }) {
               </div>
             </div>
           </section>
+
+          <ProgressReport problems={problems} />
 
           {/* Row 3: Difficulty + Topic + Platform Distributions */}
           <div className="analytics-grid">
