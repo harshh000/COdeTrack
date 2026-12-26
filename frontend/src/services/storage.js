@@ -2,13 +2,24 @@ export const STORAGE_KEY = 'codetrack_problems'
 
 const BACKUP_KEY_PREFIX = 'codetrack_problems_backup_'
 
-// True when something is saved but it is not a valid problems list.
+// A record must have these text fields, or pages that read them will crash.
+export function isValidRecord(item) {
+  return (
+    Boolean(item) &&
+    ['title', 'difficulty', 'topic', 'platform', 'date'].every(
+      (field) => typeof item[field] === 'string',
+    )
+  )
+}
+
+// True when saved data is not a list, or contains a broken record.
 export function isStoredDataCorrupt() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return false
     try {
-      return !Array.isArray(JSON.parse(raw))
+      const parsed = JSON.parse(raw)
+      return !Array.isArray(parsed) || !parsed.every(isValidRecord)
     } catch {
       return true
     }
@@ -25,7 +36,7 @@ export function loadProblems() {
     if (!raw) return []
 
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
+    return Array.isArray(parsed) ? parsed.filter(isValidRecord) : []
   } catch (error) {
     console.error('Failed to load problems from localStorage:', error)
     return []
