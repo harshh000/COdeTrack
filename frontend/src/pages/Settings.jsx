@@ -4,6 +4,7 @@ import {
   validateImportedProblems,
 } from '../services/storage'
 import { formatDate } from '../utils/stats'
+import GoalSettings from '../components/GoalSettings'
 import { DIFFICULTY_OPTIONS } from '../utils/problemOptions'
 
 function formatBytes(bytes) {
@@ -183,6 +184,8 @@ function Settings({ problems, onReplaceProblems, onResetAllData }) {
           </button>
         </div>
       )}
+
+      <GoalSettings />
 
       {/* Section 1: Data Export */}
       <section className="panel" aria-label="Data export">

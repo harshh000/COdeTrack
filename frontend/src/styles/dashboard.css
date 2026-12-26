@@ -1339,3 +1339,7 @@
 .badge-earned {
   border-color: var(--accent-streak);
 }
+
+.goal-input {
+  width: 5rem;
+}

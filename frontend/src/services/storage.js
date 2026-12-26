@@ -238,3 +238,28 @@ export function validateImportedProblems(data, validDifficulties) {
 
   return { ok: true, problems: normalized }
 }
+
+const GOALS_KEY = 'codetrack_goals'
+export const DEFAULT_GOALS = { daily: 2, weekly: 10 }
+
+export function loadGoals() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GOALS_KEY)) ?? {}
+    const pick = (name) =>
+      Number.isInteger(saved[name]) && saved[name] > 0
+        ? saved[name]
+        : DEFAULT_GOALS[name]
+    return { daily: pick('daily'), weekly: pick('weekly') }
+  } catch {
+    return DEFAULT_GOALS
+  }
+}
+
+export function saveGoals(goals) {
+  try {
+    localStorage.setItem(GOALS_KEY, JSON.stringify(goals))
+    return true
+  } catch {
+    return false
+  }
+}
