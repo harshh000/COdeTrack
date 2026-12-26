@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import Badges from '../components/Badges'
 import StatCard from '../components/StatCard'
 import ActivityHeatmap from '../components/ActivityHeatmap'
 import {
@@ -63,6 +64,8 @@ function Activity({ problems, onAddFirstProblem }) {
         days={heatmapDays}
         activeDays={stats.activeDays}
       />
+
+      <Badges problems={problems} />
 
       {/* Row 3: Monthly Activity Summaries */}
       <section className="panel" aria-label="Monthly activity summaries">

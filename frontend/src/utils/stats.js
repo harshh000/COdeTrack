@@ -190,3 +190,20 @@ export function longestStreakAllTime(problems) {
 
   return longest
 }
+
+export function getBadges(problems) {
+  const total = problems.length
+  const streak = longestStreakAllTime(problems)
+  const hard = problems.filter((p) => p.difficulty === 'Hard').length
+  const topics = new Set(problems.map((p) => p.topic)).size
+
+  return [
+    { name: 'First Solve', goal: 'Solve 1 problem', value: total, target: 1 },
+    { name: 'Half Century', goal: 'Solve 50 problems', value: total, target: 50 },
+    { name: 'Century', goal: 'Solve 100 problems', value: total, target: 100 },
+    { name: 'Week Warrior', goal: '7 day streak', value: streak, target: 7 },
+    { name: 'Monthly Master', goal: '30 day streak', value: streak, target: 30 },
+    { name: 'Hard Hitter', goal: 'Solve 10 Hard problems', value: hard, target: 10 },
+    { name: 'Explorer', goal: 'Cover 8 topics', value: topics, target: 8 },
+  ].map((badge) => ({ ...badge, earned: badge.value >= badge.target }))
+}
