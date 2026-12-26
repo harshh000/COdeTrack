@@ -35,7 +35,7 @@ function Activity({ problems, onAddFirstProblem }) {
         <StatCard
           title="Total Solved"
           value={stats.totalSolved}
-          subtitle="Saved in the last 365 days & earlier"
+          subtitle="All problems you have saved"
           accent="primary"
         />
         <StatCard
