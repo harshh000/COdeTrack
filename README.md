@@ -14,6 +14,14 @@ A web app to track Data Structures and Algorithms (DSA) practice, built with Rea
 - **Goals:** daily and weekly targets, with an in-app reminder
 - **Backup:** JSON export and import, CSV export
 
+## 📸 Screenshots
+
+Shown with sample data.
+
+![Dashboard](screenshots/dashboard.png)
+![Activity](screenshots/activity.png)
+![Analytics](screenshots/analytics.png)
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
