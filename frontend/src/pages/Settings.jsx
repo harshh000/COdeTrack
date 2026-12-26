@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import {
-  STORAGE_KEY,
   problemsToCsv,
   validateImportedProblems,
 } from '../services/storage'
