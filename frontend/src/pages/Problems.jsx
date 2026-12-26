@@ -3,6 +3,16 @@ import ProblemForm from '../components/ProblemForm'
 import { formatDisplayDate } from '../utils/stats'
 import { DIFFICULTY_OPTIONS, TOPIC_OPTIONS } from '../utils/problemOptions'
 
+const DIFFICULTY_RANK = { Easy: 1, Medium: 2, Hard: 3 }
+
+const SORTERS = {
+  newest: (a, b) => b.date.localeCompare(a.date),
+  oldest: (a, b) => a.date.localeCompare(b.date),
+  title: (a, b) => a.title.localeCompare(b.title),
+  difficulty: (a, b) =>
+    DIFFICULTY_RANK[b.difficulty] - DIFFICULTY_RANK[a.difficulty],
+}
+
 function Problems({
   problems,
   onAddProblem,
@@ -16,6 +26,7 @@ function Problems({
   const [searchQuery, setSearchQuery] = useState('')
   const [difficultyFilter, setDifficultyFilter] = useState('All')
   const [topicFilter, setTopicFilter] = useState('All')
+  const [sortBy, setSortBy] = useState('newest')
 
   function handleOpenAddForm() {
     setEditingProblem(null)
@@ -75,7 +86,7 @@ function Problems({
 
       return matchesTitle && matchesDifficulty && matchesTopic
     })
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort(SORTERS[sortBy])
 
   return (
     <div className="dashboard-content">
@@ -117,6 +128,18 @@ function Problems({
                 {option}
               </option>
             ))}
+          </select>
+
+          <select
+            className="form-input filter-select"
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value)}
+            aria-label="Sort problems"
+          >
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A to Z</option>
+            <option value="difficulty">Hardest first</option>
           </select>
 
           {hasActiveFilters && (
