@@ -41,8 +41,10 @@ function groupIntoWeeks(days) {
   return weeks
 }
 
-function ActivityHeatmap({ days, activeDays }) {
+function ActivityHeatmap({ days, activeDays, problems = [] }) {
   const [hoveredDay, setHoveredDay] = useState(null)
+  const [selectedDate, setSelectedDate] = useState(null)
+  const selected = problems.filter((problem) => problem.date === selectedDate)
 
   const weeks = groupIntoWeeks(days)
   const yearSolved = days.reduce((sum, day) => sum + day.count, 0)
@@ -129,6 +131,7 @@ function ActivityHeatmap({ days, activeDays }) {
                         className={`heatmap-cell level-${level}`}
                         title={label}
                         aria-label={label}
+                        onClick={() => setSelectedDate(day.date)}
                         onMouseEnter={() => setHoveredDay(day)}
                         onFocus={() => setHoveredDay(day)}
                         onMouseLeave={() => setHoveredDay(null)}
@@ -156,6 +159,23 @@ function ActivityHeatmap({ days, activeDays }) {
           </span>
         )}
       </div>
+
+      {selectedDate && (
+        <div className="day-details">
+          <strong>{formatDisplayDate(selectedDate)}</strong>
+          {selected.length === 0 ? (
+            <p className="muted">No problems on this day.</p>
+          ) : (
+            <ul>
+              {selected.map((problem) => (
+                <li key={problem.id}>
+                  {problem.title} ({problem.difficulty}, {problem.topic})
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </section>
   )
 }

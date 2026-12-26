@@ -63,6 +63,7 @@ function Activity({ problems, onAddFirstProblem }) {
       <ActivityHeatmap
         days={heatmapDays}
         activeDays={stats.activeDays}
+        problems={problems}
       />
 
       <Badges problems={problems} />

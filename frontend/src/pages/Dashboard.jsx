@@ -63,6 +63,7 @@ function Dashboard({ problems, onAddFirstProblem }) {
       <ActivityHeatmap
         days={heatmapDays}
         activeDays={stats.activeDays}
+        problems={problems}
       />
 
       {/* Row 3: Difficulty Breakdown + Recent Problems */}
