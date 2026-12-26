@@ -111,6 +111,10 @@ function App() {
 
   const currentPage = PAGE_INFO[activeTab]
 
+  useEffect(() => {
+    document.title = `${activeTab} | COdeTrack`
+  }, [activeTab])
+
   return (
     <div className="app-shell">
       <Sidebar
