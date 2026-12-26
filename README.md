@@ -22,6 +22,9 @@ Shown with sample data.
 ![Activity](screenshots/activity.png)
 ![Analytics](screenshots/analytics.png)
 
+**🔗 Live demo:** https://code-track-ten.vercel.app/
+
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
