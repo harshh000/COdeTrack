@@ -13,6 +13,8 @@ const SORTERS = {
     DIFFICULTY_RANK[b.difficulty] - DIFFICULTY_RANK[a.difficulty],
 }
 
+const PAGE_SIZE = 10
+
 function Problems({
   problems,
   onAddProblem,
@@ -27,6 +29,7 @@ function Problems({
   const [difficultyFilter, setDifficultyFilter] = useState('All')
   const [topicFilter, setTopicFilter] = useState('All')
   const [sortBy, setSortBy] = useState('newest')
+  const [page, setPage] = useState(1)
 
   function handleOpenAddForm() {
     setEditingProblem(null)
@@ -88,6 +91,13 @@ function Problems({
     })
     .sort(SORTERS[sortBy])
 
+  const pageCount = Math.max(1, Math.ceil(filteredProblems.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount)
+  const pageProblems = filteredProblems.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  )
+
   return (
     <div className="dashboard-content">
       {/* Top Toolbar */}
@@ -98,14 +108,20 @@ function Problems({
             className="form-input search-input"
             placeholder="Search by problem title..."
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
+            onChange={(event) => {
+              setSearchQuery(event.target.value)
+              setPage(1)
+            }}
             aria-label="Search problems by title"
           />
 
           <select
             className="form-input filter-select"
             value={difficultyFilter}
-            onChange={(event) => setDifficultyFilter(event.target.value)}
+            onChange={(event) => {
+              setDifficultyFilter(event.target.value)
+              setPage(1)
+            }}
             aria-label="Filter by difficulty"
           >
             <option value="All">All Difficulties</option>
@@ -119,7 +135,10 @@ function Problems({
           <select
             className="form-input filter-select"
             value={topicFilter}
-            onChange={(event) => setTopicFilter(event.target.value)}
+            onChange={(event) => {
+              setTopicFilter(event.target.value)
+              setPage(1)
+            }}
             aria-label="Filter by topic"
           >
             <option value="All">All Topics</option>
@@ -133,7 +152,10 @@ function Problems({
           <select
             className="form-input filter-select"
             value={sortBy}
-            onChange={(event) => setSortBy(event.target.value)}
+            onChange={(event) => {
+              setSortBy(event.target.value)
+              setPage(1)
+            }}
             aria-label="Sort problems"
           >
             <option value="newest">Newest first</option>
@@ -229,7 +251,7 @@ function Problems({
                 </tr>
               </thead>
               <tbody>
-                {filteredProblems.map((problem) => (
+                {pageProblems.map((problem) => (
                   <tr key={problem.id}>
                     <td className="problem-title-cell">
                       {problem.url ? (
@@ -299,6 +321,30 @@ function Problems({
               </tbody>
             </table>
           </div>
+        )}
+
+        {pageCount > 1 && (
+          <nav className="pagination" aria-label="Problem pages">
+            <button
+              type="button"
+              className="ghost-btn btn-sm"
+              onClick={() => setPage(currentPage - 1)}
+              disabled={currentPage === 1}
+            >
+              Previous
+            </button>
+            <span className="muted">
+              Page {currentPage} of {pageCount}
+            </span>
+            <button
+              type="button"
+              className="ghost-btn btn-sm"
+              onClick={() => setPage(currentPage + 1)}
+              disabled={currentPage === pageCount}
+            >
+              Next
+            </button>
+          </nav>
         )}
       </section>
     </div>
