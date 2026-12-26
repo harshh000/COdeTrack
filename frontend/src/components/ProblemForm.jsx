@@ -160,13 +160,19 @@ function ProblemForm({
             <input
               id="problem-title"
               name="title"
+              aria-invalid={Boolean(errors.title)}
+              aria-describedby={errors.title ? 'title-error' : undefined}
               type="text"
               className={`form-input ${errors.title ? 'input-error' : ''}`}
               placeholder="e.g. Two Sum"
               value={formData.title}
               onChange={handleChange}
             />
-            {errors.title && <p className="error-text">{errors.title}</p>}
+            {errors.title && (
+              <p id="title-error" className="error-text">
+                {errors.title}
+              </p>
+            )}
             {isDuplicate && (
               <p className="warning-text">
                 You already logged this title. Save only if you solved it again.
@@ -243,13 +249,19 @@ function ProblemForm({
             <input
               id="problem-date"
               name="date"
+              aria-invalid={Boolean(errors.date)}
+              aria-describedby={errors.date ? 'date-error' : undefined}
               type="date"
               max={getTodayDateString()}
               className={`form-input ${errors.date ? 'input-error' : ''}`}
               value={formData.date}
               onChange={handleChange}
             />
-            {errors.date && <p className="error-text">{errors.date}</p>}
+            {errors.date && (
+              <p id="date-error" className="error-text">
+                {errors.date}
+              </p>
+            )}
           </div>
 
           <div className="form-field form-field-full">
@@ -259,13 +271,19 @@ function ProblemForm({
             <input
               id="problem-url"
               name="url"
+              aria-invalid={Boolean(errors.url)}
+              aria-describedby={errors.url ? 'url-error' : undefined}
               type="url"
               className={`form-input ${errors.url ? 'input-error' : ''}`}
               placeholder="https://leetcode.com/problems/two-sum/"
               value={formData.url}
               onChange={handleChange}
             />
-            {errors.url && <p className="error-text">{errors.url}</p>}
+            {errors.url && (
+              <p id="url-error" className="error-text">
+                {errors.url}
+              </p>
+            )}
           </div>
         </div>
 
