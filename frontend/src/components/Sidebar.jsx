@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+
 const NAV_ITEMS = [
   { id: 'Dashboard', label: 'Dashboard' },
   { id: 'Problems', label: 'Problems' },
@@ -7,6 +9,15 @@ const NAV_ITEMS = [
 ]
 
 function Sidebar({ activeTab, onSelectTab, isOpen, onClose }) {
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleKey = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [isOpen, onClose])
+
   function handleNavClick(tabId) {
     onSelectTab(tabId)
     onClose()
