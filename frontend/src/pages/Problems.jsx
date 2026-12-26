@@ -33,6 +33,7 @@ function Problems({
   const [difficultyFilter, setDifficultyFilter] = useState('All')
   const [topicFilter, setTopicFilter] = useState('All')
   const [platformFilter, setPlatformFilter] = useState('All')
+  const [revisionOnly, setRevisionOnly] = useState(false)
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
 
@@ -77,6 +78,7 @@ function Problems({
     setDifficultyFilter('All')
     setTopicFilter('All')
     setPlatformFilter('All')
+    setRevisionOnly(false)
     setPage(1)
   }
 
@@ -84,7 +86,8 @@ function Problems({
     searchQuery.trim() !== '' ||
     difficultyFilter !== 'All' ||
     topicFilter !== 'All' ||
-    platformFilter !== 'All'
+    platformFilter !== 'All' ||
+    revisionOnly
 
   const filteredProblems = problems
     .filter((problem) => {
@@ -99,7 +102,11 @@ function Problems({
         platformFilter === 'All' || problem.platform === platformFilter
 
       return (
-        matchesTitle && matchesDifficulty && matchesTopic && matchesPlatform
+        matchesTitle &&
+        matchesDifficulty &&
+        matchesTopic &&
+        matchesPlatform &&
+        (!revisionOnly || problem.revision)
       )
     })
     .sort(SORTERS[sortBy])
@@ -193,6 +200,18 @@ function Problems({
             <option value="title">Title A to Z</option>
             <option value="difficulty">Hardest first</option>
           </select>
+
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={revisionOnly}
+              onChange={(event) => {
+                setRevisionOnly(event.target.checked)
+                setPage(1)
+              }}
+            />
+            To revise
+          </label>
 
           {hasActiveFilters && (
             <button
