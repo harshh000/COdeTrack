@@ -56,6 +56,8 @@ function validateForm(values) {
 
   if (!values.date) {
     errors.date = 'Solved date is required.'
+  } else if (values.date > getTodayDateString()) {
+    errors.date = 'Solved date cannot be in the future.'
   }
 
   const trimmedUrl = values.url.trim()
@@ -220,6 +222,7 @@ function ProblemForm({ initialProblem = null, onSubmit, onCancel }) {
               id="problem-date"
               name="date"
               type="date"
+              max={getTodayDateString()}
               className={`form-input ${errors.date ? 'input-error' : ''}`}
               value={formData.date}
               onChange={handleChange}

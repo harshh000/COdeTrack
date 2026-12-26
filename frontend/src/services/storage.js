@@ -183,6 +183,13 @@ export function validateImportedProblems(data, validDifficulties) {
       }
     }
 
+    if (parsedDate > new Date()) {
+      return {
+        ok: false,
+        error: `Entry #${i + 1} ("${title}") has a future date "${date}".`,
+      }
+    }
+
     if (url) {
       try {
         const parsed = new URL(url)
