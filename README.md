@@ -1,69 +1,37 @@
 # 🚀 COdeTrack
 
-A full-stack web application built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)** to help developers track, manage, and visualize their Data Structures and Algorithms (DSA) preparation.
-
-The application allows users to record their daily DSA practice, monitor their problem-solving progress, and maintain a GitHub-inspired activity heatmap to build consistency and discipline.
+A web app to track Data Structures and Algorithms (DSA) practice, built with React. It runs fully in the browser: no backend and no database.
 
 ## 🌟 Features
 
-- **📊 Progress Dashboard:** Get an overview of your DSA preparation and problem-solving journey.
-- **🔥 Activity Heatmap:** GitHub-style contribution heatmap to visualize daily DSA practice and maintain consistency.
-- **📝 Problem Tracking:** Add and manage solved DSA problems.
-- **📅 Daily Activity Tracking:** Record your daily problem-solving activities.
-- **📈 Progress Visualization:** Monitor your overall progress through statistics and visual insights.
-- **🎯 Topic-wise Tracking:** Organize problems based on topics such as Arrays, Strings, Trees, Graphs, Dynamic Programming, and more.
-- **💾 Data Persistence:** Store your progress using MongoDB.
+- **Dashboard:** totals, difficulty split, streaks, goals and recent problems
+- **Activity heatmap:** GitHub-style view of the last 365 days; click a day to see its problems
+- **Problem tracking:** add, edit, delete, search, filter, sort and paginate
+- **Revision:** notes on each problem and a "to revise" list
+- **Topic-wise analytics:** topic, platform, difficulty and monthly charts
+- **Reports:** weekly and monthly, with CSV download
+- **Achievements:** streak and solving badges
+- **Goals:** daily and weekly targets, with an in-app reminder
+- **Backup:** JSON export and import, CSV export
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| React.js | Frontend development |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB | Database |
-| Mongoose | MongoDB object modeling |
-| JavaScript | Application logic |
-| CSS | Styling and responsive UI |
-| Git & GitHub | Version control |
-
-## 📸 Application Preview
-
-Screenshots of the application will be added here.
-
-<!-- Add your screenshots here -->
-<!-- ![Dashboard](./screenshots/dashboard.png) -->
-<!-- ![Activity Heatmap](./screenshots/heatmap.png) -->
-
-## 🎯 Project Objectives
-
-The primary objective of this project is to:
-
-- Encourage consistency in DSA preparation.
-- Help students monitor their daily coding activities.
-- Provide a visual representation of coding habits through an activity heatmap.
-- Make DSA progress tracking simple and organized.
-- Motivate developers to maintain a consistent problem-solving routine.
+| React 19 | User interface |
+| Vite | Dev server and build |
+| JavaScript, CSS | Logic and responsive styling |
+| localStorage | Saving data in the browser |
+| Vitest, Oxlint | Tests and linting |
+| GitHub Actions | Checks on every push |
 
 ## 🚀 Future Enhancements
 
-- Integration with LeetCode API.
-- User authentication and personalized dashboards.
-- Weekly and monthly progress reports.
-- Streak tracking and achievement badges.
-- Difficulty-wise problem statistics.
-- Goal setting and reminders.
+- Backend and database for sync across devices
+- User accounts
+- LeetCode import
+- Notifications when the app is closed
 
 ## 👨‍💻 Developer
 
-**Developed as part of Full Stack Development (FSD) Training.**
-
-**Project:** DSA Progress Tracker  
-**Domain:** Full Stack Web Development  
-**Technology:** MERN Stack.
-
----
-
-⭐ If you find this project useful, consider giving it a star on GitHub!
-
-**Consistency is the key to mastering DSA. Keep solving, keep tracking, and keep growing! 🔥**
+Developed by harshh000 as part of Full Stack Development (FSD) training.
