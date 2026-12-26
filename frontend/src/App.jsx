@@ -33,8 +33,24 @@ const PAGE_INFO = {
   },
 }
 
+// Read the page name from the URL, for example #Analytics.
+function getTabFromHash() {
+  const name = window.location.hash.slice(1)
+  return Object.hasOwn(PAGE_INFO, name) ? name : 'Dashboard'
+}
+
 function App() {
-  const [activeTab, setActiveTab] = useState('Dashboard')
+  const [activeTab, setActiveTab] = useState(getTabFromHash)
+
+  useEffect(() => {
+    const handleHashChange = () => setActiveTab(getTabFromHash())
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  function openTab(name) {
+    window.location.hash = name
+  }
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   // Checked once on startup, before the first save runs.
@@ -99,7 +115,7 @@ function App() {
     <div className="app-shell">
       <Sidebar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={openTab}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
       />
@@ -134,7 +150,7 @@ function App() {
           {activeTab === 'Dashboard' ? (
             <Dashboard
               problems={problems}
-              onAddFirstProblem={() => setActiveTab('Problems')}
+              onAddFirstProblem={() => openTab('Problems')}
             />
           ) : activeTab === 'Problems' ? (
             <Problems
@@ -146,12 +162,12 @@ function App() {
           ) : activeTab === 'Activity' ? (
             <Activity
               problems={problems}
-              onAddFirstProblem={() => setActiveTab('Problems')}
+              onAddFirstProblem={() => openTab('Problems')}
             />
           ) : activeTab === 'Analytics' ? (
             <Analytics
               problems={problems}
-              onAddFirstProblem={() => setActiveTab('Problems')}
+              onAddFirstProblem={() => openTab('Problems')}
             />
           ) : (
             <Settings
