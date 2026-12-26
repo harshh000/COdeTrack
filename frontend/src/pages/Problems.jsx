@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import ProblemForm from '../components/ProblemForm'
 import { formatDisplayDate } from '../utils/stats'
-import { DIFFICULTY_OPTIONS, TOPIC_OPTIONS } from '../utils/problemOptions'
+import {
+  DIFFICULTY_OPTIONS,
+  PLATFORM_OPTIONS,
+  TOPIC_OPTIONS,
+ } from '../utils/problemOptions'
 
 const DIFFICULTY_RANK = { Easy: 1, Medium: 2, Hard: 3 }
 
@@ -28,6 +32,7 @@ function Problems({
   const [searchQuery, setSearchQuery] = useState('')
   const [difficultyFilter, setDifficultyFilter] = useState('All')
   const [topicFilter, setTopicFilter] = useState('All')
+  const [platformFilter, setPlatformFilter] = useState('All')
   const [sortBy, setSortBy] = useState('newest')
   const [page, setPage] = useState(1)
 
@@ -71,12 +76,15 @@ function Problems({
     setSearchQuery('')
     setDifficultyFilter('All')
     setTopicFilter('All')
+    setPlatformFilter('All')
+    setPage(1)
   }
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     difficultyFilter !== 'All' ||
-    topicFilter !== 'All'
+    topicFilter !== 'All' ||
+    platformFilter !== 'All'
 
   const filteredProblems = problems
     .filter((problem) => {
@@ -87,7 +95,12 @@ function Problems({
         difficultyFilter === 'All' || problem.difficulty === difficultyFilter
       const matchesTopic = topicFilter === 'All' || problem.topic === topicFilter
 
-      return matchesTitle && matchesDifficulty && matchesTopic
+      const matchesPlatform =
+        platformFilter === 'All' || problem.platform === platformFilter
+
+      return (
+        matchesTitle && matchesDifficulty && matchesTopic && matchesPlatform
+      )
     })
     .sort(SORTERS[sortBy])
 
@@ -143,6 +156,23 @@ function Problems({
           >
             <option value="All">All Topics</option>
             {TOPIC_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="form-input filter-select"
+            value={platformFilter}
+            onChange={(event) => {
+              setPlatformFilter(event.target.value)
+              setPage(1)
+            }}
+            aria-label="Filter by platform"
+          >
+            <option value="All">All Platforms</option>
+            {PLATFORM_OPTIONS.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
