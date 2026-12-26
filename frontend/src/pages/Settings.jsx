@@ -50,6 +50,7 @@ function Settings({ problems, onReplaceProblems, onResetAllData }) {
       platform: problem.platform,
       url: problem.url || '',
       date: problem.date,
+      notes: problem.notes || '',
     }))
 
     triggerDownload(

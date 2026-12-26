@@ -296,6 +296,12 @@ function Problems({
                       ) : (
                         problem.title
                       )}
+                      {problem.notes && (
+                        <details className="problem-notes">
+                          <summary>Notes</summary>
+                          <p>{problem.notes}</p>
+                        </details>
+                      )}
                     </td>
                     <td>
                       <span className="topic-tag">{problem.topic}</span>

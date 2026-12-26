@@ -22,6 +22,7 @@ function getInitialFormState(initialProblem) {
       platform: initialProblem.platform || 'LeetCode',
       date: initialProblem.date || getTodayDateString(),
       url: initialProblem.url || '',
+      notes: initialProblem.notes || '',
     }
   }
 
@@ -32,6 +33,7 @@ function getInitialFormState(initialProblem) {
     platform: 'LeetCode',
     date: getTodayDateString(),
     url: '',
+    notes: '',
   }
 }
 
@@ -108,6 +110,7 @@ function ProblemForm({ initialProblem = null, onSubmit, onCancel }) {
       platform: formData.platform,
       date: formData.date,
       url: formData.url.trim(),
+      notes: formData.notes.trim(),
     })
   }
 
@@ -245,6 +248,21 @@ function ProblemForm({ initialProblem = null, onSubmit, onCancel }) {
             />
             {errors.url && <p className="error-text">{errors.url}</p>}
           </div>
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="problem-notes" className="form-label">
+            Notes <span className="optional-label">(optional)</span>
+          </label>
+          <textarea
+            id="problem-notes"
+            name="notes"
+            rows="3"
+            className="form-input"
+            placeholder="Approach, time complexity, mistakes..."
+            value={formData.notes}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="form-actions">

@@ -1299,3 +1299,11 @@
   gap: 1rem;
   margin-top: 1rem;
 }
+
+.problem-notes {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}

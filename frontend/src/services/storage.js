@@ -104,7 +104,7 @@ function escapeCsvCell(value) {
 
 // Convert problems array to a CSV string with standard headers.
 export function problemsToCsv(problems) {
-  const headers = ['title', 'difficulty', 'topic', 'platform', 'url', 'date']
+  const headers = ['title', 'difficulty', 'topic', 'platform', 'url', 'date', 'notes']
   const rows = problems.map((problem) =>
     headers.map((header) => escapeCsvCell(problem[header])).join(','),
   )
@@ -231,6 +231,7 @@ export function validateImportedProblems(data, validDifficulties) {
       platform,
       date,
       url,
+      notes: typeof item.notes === 'string' ? item.notes.trim() : '',
     })
   }
 
