@@ -83,25 +83,6 @@ const SHORT_MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ]
 
-// Calculate the longest consecutive active-day streak across the 365-day heatmap.
-export function calculateLongestStreak(heatmapDays) {
-  let longest = 0
-  let running = 0
-
-  for (const day of heatmapDays) {
-    if (day.count > 0) {
-      running++
-      if (running > longest) {
-        longest = running
-      }
-    } else {
-      running = 0
-    }
-  }
-
-  return longest
-}
-
 // Group 365-day heatmap entries into ordered monthly summaries (oldest -> newest).
 export function buildMonthlyActivity(heatmapDays) {
   const monthMap = new Map()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { longestStreakAllTime, buildReport, calculateLongestStreak, calculateStats } from './stats'
+import { longestStreakAllTime, buildReport, calculateStats } from './stats'
 
 const days = (...counts) => counts.map((count) => ({ count }))
 const streak = (...counts) => calculateStats([], days(...counts)).currentStreak
@@ -17,9 +17,6 @@ describe('streaks', () => {
     expect(streak(1, 1, 0, 0)).toBe(0)
   })
 
-  it('finds the longest run', () => {
-    expect(calculateLongestStreak(days(1, 1, 0, 1, 1, 1))).toBe(3)
-  })
 })
 
 describe('reports', () => {
