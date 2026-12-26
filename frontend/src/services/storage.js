@@ -55,8 +55,10 @@ export function saveProblems(problems) {
       )
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(problems))
+    return true
   } catch (error) {
     console.error('Failed to save problems to localStorage:', error)
+    return false
   }
 }
 

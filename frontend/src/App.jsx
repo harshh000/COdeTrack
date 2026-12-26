@@ -45,8 +45,12 @@ function App() {
   const [problems, setProblems] = useState(() => loadProblems())
 
   // Persist changes to localStorage whenever problems state updates.
+  const [saveFailed, setSaveFailed] = useState(false)
+
   useEffect(() => {
-    saveProblems(problems)
+    // Saving talks to the browser, so the result is only known inside the effect.
+    // oxlint-disable-next-line react/react-compiler
+    setSaveFailed(!saveProblems(problems))
   }, [problems])
 
   // Sync automatically if localStorage is updated from another browser tab.
@@ -109,6 +113,15 @@ function App() {
         />
 
         <main className="main-content">
+          {saveFailed && (
+            <div className="feedback-banner feedback-error" role="alert">
+              <span>
+                Your latest change could not be saved. Browser storage may be
+                full. Export a backup from Settings.
+              </span>
+            </div>
+          )}
+
           {hadCorruptData && (
             <div className="feedback-banner feedback-error" role="alert">
               <span>
