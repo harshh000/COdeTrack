@@ -91,7 +91,11 @@ export function getStorageUsageBytes() {
 
 // Escape a single CSV cell value (handles commas, quotes, and newlines).
 function escapeCsvCell(value) {
-  const str = String(value ?? '')
+  let str = String(value ?? '')
+  // Spreadsheet apps run cells that start with these characters as formulas.
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`
+  }
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`
   }
