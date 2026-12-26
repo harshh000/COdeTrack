@@ -4,8 +4,8 @@ import ActivityHeatmap from '../components/ActivityHeatmap'
 import {
   buildHeatmapData,
   buildMonthlyActivity,
-  calculateLongestStreak,
   calculateStats,
+  longestStreakAllTime,
 } from '../utils/stats'
 
 function Activity({ problems, onAddFirstProblem }) {
@@ -15,8 +15,8 @@ function Activity({ problems, onAddFirstProblem }) {
     [problems, heatmapDays],
   )
   const longestStreak = useMemo(
-    () => calculateLongestStreak(heatmapDays),
-    [heatmapDays],
+    () => longestStreakAllTime(problems),
+    [problems],
   )
   const monthlySummaries = useMemo(
     () => buildMonthlyActivity(heatmapDays).reverse(), // newest month first
@@ -53,7 +53,7 @@ function Activity({ problems, onAddFirstProblem }) {
         <StatCard
           title="Longest Streak"
           value={`${longestStreak} ${longestStreak === 1 ? 'day' : 'days'}`}
-          subtitle="Best streak in last 365 days"
+          subtitle="Best streak ever"
           accent="medium"
         />
       </section>

@@ -175,3 +175,18 @@ export function buildReport(problems, period) {
     .map(({ days, ...group }) => ({ ...group, activeDays: days.size }))
     .sort((a, b) => b.key.localeCompare(a.key))
 }
+
+// Longest run of consecutive solving days across all saved problems.
+export function longestStreakAllTime(problems) {
+  const dates = [...new Set(problems.map((problem) => problem.date))].sort()
+  let longest = 0
+  let running = 0
+
+  dates.forEach((date, index) => {
+    const gap = index > 0 ? Date.parse(date) - Date.parse(dates[index - 1]) : 0
+    running = gap === 86400000 ? running + 1 : 1
+    longest = Math.max(longest, running)
+  })
+
+  return longest
+}

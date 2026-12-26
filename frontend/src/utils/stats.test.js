@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildReport, calculateLongestStreak, calculateStats } from './stats'
+import { longestStreakAllTime, buildReport, calculateLongestStreak, calculateStats } from './stats'
 
 const days = (...counts) => counts.map((count) => ({ count }))
 const streak = (...counts) => calculateStats([], days(...counts)).currentStreak
@@ -28,5 +28,12 @@ describe('reports', () => {
     expect(buildReport(solved, 'week')).toMatchObject([
       { key: '2026-12-21', solved: 2, activeDays: 2 },
     ])
+  })
+})
+
+describe('all-time streak', () => {
+  it('spans month ends and ignores repeats', () => {
+    const solved = ['2025-01-31', '2025-02-01', '2025-02-01', '2025-02-05'].map((date) => ({ date }))
+    expect(longestStreakAllTime(solved)).toBe(2)
   })
 })
