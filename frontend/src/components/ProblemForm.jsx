@@ -77,12 +77,26 @@ function validateForm(values) {
   return errors
 }
 
-function ProblemForm({ initialProblem = null, onSubmit, onCancel }) {
+function ProblemForm({
+  initialProblem = null,
+  existingProblems = [],
+  onSubmit,
+  onCancel,
+}) {
   const isEditing = Boolean(initialProblem)
   const [formData, setFormData] = useState(() =>
     getInitialFormState(initialProblem),
   )
   const [errors, setErrors] = useState({})
+
+  const typedTitle = formData.title.trim().toLowerCase()
+  const isDuplicate =
+    typedTitle !== '' &&
+    existingProblems.some(
+      (item) =>
+        item.id !== initialProblem?.id &&
+        item.title.toLowerCase() === typedTitle,
+    )
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -153,6 +167,11 @@ function ProblemForm({ initialProblem = null, onSubmit, onCancel }) {
               onChange={handleChange}
             />
             {errors.title && <p className="error-text">{errors.title}</p>}
+            {isDuplicate && (
+              <p className="warning-text">
+                You already logged this title. Save only if you solved it again.
+              </p>
+            )}
           </div>
 
           <div className="form-field">

@@ -1314,3 +1314,8 @@
   gap: 0.4rem;
   font-size: 0.88rem;
 }
+
+.warning-text {
+  color: var(--accent-medium);
+  font-size: 0.8rem;
+}

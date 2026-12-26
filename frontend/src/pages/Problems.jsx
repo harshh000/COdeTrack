@@ -238,6 +238,7 @@ function Problems({
         <ProblemForm
           key={editingProblem?.id ?? 'new'}
           initialProblem={editingProblem}
+          existingProblems={problems}
           onSubmit={handleSaveProblem}
           onCancel={handleCloseForm}
         />
