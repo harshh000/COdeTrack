@@ -24,6 +24,11 @@ function GoalProgress({ problems }) {
         <h2 className="panel-title">Goals</h2>
         <span className="panel-meta">Change them in Settings</span>
       </div>
+      {doneToday === 0 && (
+        <p className="warning-text" role="status">
+          Reminder: you have not logged a problem today.
+        </p>
+      )}
       <div className="difficulty-list">
         {rows.map((row) => (
           <div className="difficulty-row" key={row.label}>
