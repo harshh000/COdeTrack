@@ -47,7 +47,7 @@ function Activity({ problems, onAddFirstProblem }) {
         <StatCard
           title="Current Streak"
           value={`${stats.currentStreak} ${stats.currentStreak === 1 ? 'day' : 'days'}`}
-          subtitle="Consecutive days ending today"
+          subtitle="Consecutive days up to today or yesterday"
           accent="streak"
         />
         <StatCard

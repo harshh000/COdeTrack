@@ -177,9 +177,14 @@ export function calculateStats(problems, heatmapDays) {
   const medium = problems.filter((p) => p.difficulty === 'Medium').length
   const hard = problems.filter((p) => p.difficulty === 'Hard').length
 
-  // Current streak: count consecutive active days walking backwards from today.
+  // Current streak: count consecutive active days walking backwards.
+  // If nothing is solved yet today, start from yesterday: the day is not over.
   let currentStreak = 0
-  for (let i = heatmapDays.length - 1; i >= 0; i--) {
+  let start = heatmapDays.length - 1
+  if (heatmapDays[start]?.count === 0) {
+    start -= 1
+  }
+  for (let i = start; i >= 0; i--) {
     if (heatmapDays[i].count > 0) {
       currentStreak++
     } else {
