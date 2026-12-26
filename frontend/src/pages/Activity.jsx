@@ -62,7 +62,6 @@ function Activity({ problems, onAddFirstProblem }) {
       <ActivityHeatmap
         days={heatmapDays}
         activeDays={stats.activeDays}
-        totalSolved={stats.totalSolved}
       />
 
       {/* Row 3: Monthly Activity Summaries */}

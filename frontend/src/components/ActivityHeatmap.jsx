@@ -41,10 +41,11 @@ function groupIntoWeeks(days) {
   return weeks
 }
 
-function ActivityHeatmap({ days, activeDays, totalSolved }) {
+function ActivityHeatmap({ days, activeDays }) {
   const [hoveredDay, setHoveredDay] = useState(null)
 
   const weeks = groupIntoWeeks(days)
+  const yearSolved = days.reduce((sum, day) => sum + day.count, 0)
 
   // Determine month labels above the first week containing a new month.
   const monthLabels = weeks.map((week, weekIndex) => {
@@ -66,7 +67,8 @@ function ActivityHeatmap({ days, activeDays, totalSolved }) {
         <div>
           <h2 className="panel-title">Activity Heatmap (Last 365 Days)</h2>
           <p className="panel-subtitle">
-            {totalSolved} problems solved across {activeDays} active days
+            {yearSolved} {yearSolved === 1 ? 'problem' : 'problems'} solved across{' '}
+            {activeDays} active {activeDays === 1 ? 'day' : 'days'}
           </p>
         </div>
 
