@@ -338,6 +338,18 @@ function Problems({
                           <button
                             type="button"
                             className="ghost-btn btn-sm"
+                            aria-pressed={Boolean(problem.revision)}
+                            onClick={() =>
+                              onUpdateProblem(problem.id, {
+                                revision: !problem.revision,
+                              })
+                            }
+                          >
+                            {problem.revision ? '★ Revise' : '☆ Revise'}
+                          </button>
+                          <button
+                            type="button"
+                            className="ghost-btn btn-sm"
                             onClick={() => handleOpenEditForm(problem)}
                           >
                             Edit

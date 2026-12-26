@@ -51,6 +51,7 @@ function Settings({ problems, onReplaceProblems, onResetAllData }) {
       url: problem.url || '',
       date: problem.date,
       notes: problem.notes || '',
+      revision: Boolean(problem.revision),
     }))
 
     triggerDownload(
