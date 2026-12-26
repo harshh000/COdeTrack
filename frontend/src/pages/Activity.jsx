@@ -6,7 +6,7 @@ import {
   buildMonthlyActivity,
   calculateLongestStreak,
   calculateStats,
-} from '../utils/mockData'
+} from '../utils/stats'
 
 function Activity({ problems, onAddFirstProblem }) {
   const heatmapDays = useMemo(() => buildHeatmapData(problems), [problems])

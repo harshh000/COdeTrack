@@ -3,7 +3,7 @@ import StatCard from '../components/StatCard'
 import DifficultyBreakdown from '../components/DifficultyBreakdown'
 import ActivityHeatmap from '../components/ActivityHeatmap'
 import RecentProblemsTable from '../components/RecentProblemsTable'
-import { buildHeatmapData, calculateStats } from '../utils/mockData'
+import { buildHeatmapData, calculateStats } from '../utils/stats'
 
 function Dashboard({ problems, onAddFirstProblem }) {
   // Derive the 365-day heatmap, stats, and latest 10 problems from live saved data.

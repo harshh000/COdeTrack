@@ -1,4 +1,4 @@
-import { formatDisplayDate } from '../utils/mockData'
+import { formatDisplayDate } from '../utils/stats'
 
 function RecentProblemsTable({ problems, onAddFirstProblem }) {
   return (

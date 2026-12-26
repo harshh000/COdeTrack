@@ -6,7 +6,7 @@ import {
   buildHeatmapData,
   buildMonthlyActivity,
   calculateStats,
-} from '../utils/mockData'
+} from '../utils/stats'
 
 function DistributionPanel({ title, subtitle, items, barClass }) {
   return (

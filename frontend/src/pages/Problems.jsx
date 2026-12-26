@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import ProblemForm from '../components/ProblemForm'
-import { formatDisplayDate } from '../utils/mockData'
+import { formatDisplayDate } from '../utils/stats'
 import { DIFFICULTY_OPTIONS, TOPIC_OPTIONS } from '../utils/problemOptions'
 
 function Problems({

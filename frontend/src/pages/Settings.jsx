@@ -3,7 +3,7 @@ import {
   problemsToCsv,
   validateImportedProblems,
 } from '../services/storage'
-import { formatDate } from '../utils/mockData'
+import { formatDate } from '../utils/stats'
 import { DIFFICULTY_OPTIONS } from '../utils/problemOptions'
 
 function formatBytes(bytes) {
